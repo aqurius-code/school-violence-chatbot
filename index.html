@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>학교폭력 초기 대응·절차 안내 v2.0</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    padding: 16px;
+    color: #1a1a1a;
+  }
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 32px);
+    max-height: 900px;
+  }
+
+  /* 헤더 */
+  .header {
+    background: linear-gradient(135deg, #1a3a5c 0%, #2a6496 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .header h1 { font-size: 18px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.3px; }
+  .header p { font-size: 12px; opacity: 0.85; font-weight: 400; }
+  .version-badge {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: rgba(255,255,255,0.2);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  /* 역할 선택 탭 */
+  .role-select {
+    display: flex;
+    background: #f7f8fa;
+    border-bottom: 1px solid #e8ecf0;
+    flex-shrink: 0;
+  }
+  .role-btn {
+    flex: 1;
+    padding: 12px 6px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: #8896a6;
+    transition: all 0.2s;
+    font-family: inherit;
+    position: relative;
+  }
+  .role-btn.active {
+    color: #1a3a5c;
+    background: white;
+  }
+  .role-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    width: 60%;
+    height: 2.5px;
+    background: #2a6496;
+    border-radius: 2px;
+  }
+
+  /* 모드 표시 */
+  .mode-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #fafbfc;
+    border-bottom: 1px solid #f0f2f4;
+    font-size: 11px;
+    color: #8896a6;
+    flex-shrink: 0;
+  }
+  .mode-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34c759;
+  }
+  .mode-dot.llm { background: #af52de; }
+  .mode-label { font-weight: 500; }
+
+  /* 채팅 영역 */
+  .chat-area {
+    padding: 16px;
+    flex: 1;
+    overflow-y: auto;
+    background: #fafbfc;
+    scroll-behavior: smooth;
+  }
+  .message { margin-bottom: 12px; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .bot {
+    background: white;
+    padding: 13px 15px;
+    border-radius: 4px 16px 16px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 88%;
+    color: #1a1a1a;
+    white-space: pre-line;
+  }
+  .user-msg {
+    background: linear-gradient(135deg, #2a6496, #1a3a5c);
+    color: white;
+    padding: 11px 15px;
+    border-radius: 16px 16px 4px 16px;
+    margin-left: auto;
+    max-width: 80%;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: right;
+    width: fit-content;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 10px;
+    margin-bottom: 14px;
+  }
+  .option-btn {
+    background: white;
+    border: 1.5px solid #d0d9e2;
+    color: #1a3a5c;
+    padding: 11px 15px;
+    border-radius: 24px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.15s;
+    text-align: left;
+    font-family: inherit;
+    line-height: 1.4;
+  }
+  .option-btn:hover {
+    border-color: #2a6496;
+    background: #f0f6fc;
+  }
+  .option-btn:active {
+    background: #2a6496;
+    color: white;
+    border-color: #2a6496;
+  }
+  .option-btn.llm-toggle {
+    border-color: #af52de;
+    color: #7b2d8e;
+    background: #faf5ff;
+  }
+  .option-btn.llm-toggle:hover {
+    background: #f0e6fa;
+    border-color: #9b3dbe;
+  }
+  .option-btn.back-btn {
+    border-style: dashed;
+    color: #8896a6;
+    font-size: 12.5px;
+  }
+  .urgent {
+    background: #fff8e6;
+    border-left: 3px solid #f5a623;
+    padding: 11px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin: 8px 0;
+    color: #7a5200;
+    line-height: 1.6;
+  }
+  .urgent strong { color: #c0392b; }
+  .info-box {
+    background: #eef5ff;
+    border-left: 3px solid #2a6496;
+    padding: 11px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin: 8px 0;
+    color: #1a3a5c;
+    line-height: 1.7;
+  }
+
+  /* 타이핑 인디케이터 */
+  .typing {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 16px;
+    background: white;
+    border-radius: 4px 16px 16px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    max-width: 80px;
+    margin-bottom: 12px;
+  }
+  .typing span {
+    width: 7px;
+    height: 7px;
+    background: #b0bec5;
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink {
+    0%, 60%, 100% { opacity: 0.3; transform: scale(0.8); }
+    30% { opacity: 1; transform: scale(1); }
+  }
+
+  /* 입력 영역 */
+  .input-area {
+    padding: 12px 16px;
+    background: white;
+    border-top: 1px solid #e8ecf0;
+    display: none;
+    gap: 8px;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+  .input-area.active { display: flex; }
+  .input-area textarea {
+    flex: 1;
+    border: 1.5px solid #d0d9e2;
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: none;
+    outline: none;
+    max-height: 100px;
+    line-height: 1.5;
+    transition: border-color 0.2s;
+  }
+  .input-area textarea:focus { border-color: #af52de; }
+  .input-area textarea::placeholder { color: #b0bec5; }
+  .send-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #9b3dbe, #af52de);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .send-btn:active { transform: scale(0.92); }
+  .send-btn:disabled { opacity: 0.4; cursor: default; }
+  .send-btn svg { width: 18px; height: 18px; }
+
+  /* 푸터 */
+  .footer {
+    padding: 12px 16px;
+    background: #f7f8fa;
+    text-align: center;
+    font-size: 10.5px;
+    color: #8896a6;
+    border-top: 1px solid #e8ecf0;
+    line-height: 1.6;
+    flex-shrink: 0;
+  }
+  .footer a { color: #2a6496; text-decoration: none; }
+
+  /* 스크롤바 */
+  .chat-area::-webkit-scrollbar { width: 4px; }
+  .chat-area::-webkit-scrollbar-thumb { background: #d0d9e2; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🤝 학교폭력 초기 대응·절차 안내</h1>
+    <p>마음을 들어주고, 절차를 안내합니다</p>
+    <div class="version-badge">v2.0</div>
+  </div>
+
+  <div class="role-select">
+    <button class="role-btn active" onclick="selectRole('student', this)">🎒 학생</button>
+    <button class="role-btn" onclick="selectRole('parent', this)">👨‍👩‍👧 학부모</button>
+    <button class="role-btn" onclick="selectRole('teacher', this)">📋 교사</button>
+  </div>
+
+  <div class="mode-indicator" id="modeBar">
+    <div class="mode-dot" id="modeDot"></div>
+    <span class="mode-label" id="modeLabel">절차 안내 모드</span>
+  </div>
+
+  <div class="chat-area" id="chat"></div>
+
+  <div class="input-area" id="inputArea">
+    <textarea id="userInput" rows="1" placeholder="마음을 편하게 적어 보세요..."
+      oninput="autoResize(this)" onkeydown="handleEnter(event)"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </div>
+
+  <div class="footer">
+    ⚠️ 정보 제공용입니다. 사안 처리 결정은 학교 담당교사가 합니다.<br>
+    긴급: <a href="tel:117">117</a> 학교폭력신고 · <a href="tel:112">112</a> 경찰 · <a href="tel:1388">1388</a> 청소년상담
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 설정 — GAS 배포 URL을 여기에 붙여넣기
+// ============================================================
+const GAS_PROXY_URL = 'https://script.google.com/macros/s/AKfycbxcMX-XStd-mvAd2hux6iZSaOoKx-Z2wHhlqzNrsJdVSTKsPnV8a35qizHBQdUNc34uJw/exec';
+
+// ============================================================
+// 시나리오 데이터 (v1.0 전체 유지)
+// ============================================================
+const scenarios = {
+  student: {
+    start: {
+      bot: "안녕하세요. 여기는 안전한 공간이에요.\n\n무슨 일이 있었는지 천천히 이야기해도 괜찮고, 아직 말하기 어려우면 그냥 둘러봐도 돼요.\n\n어떤 도움이 필요한가요?",
+      options: [
+        { text: "💬 자유롭게 이야기할래요", next: "__llm__", llm: true },
+        { text: "친구 때문에 마음이 힘들어요", next: "feeling_hurt" },
+        { text: "온라인에서 안 좋은 일이 있었어요", next: "cyber_issue" },
+        { text: "누가 때리거나 괴롭혔어요", next: "physical_issue" },
+        { text: "AI로 합성된 사진/영상 피해", next: "deepfake_issue" },
+        { text: "일단 절차만 알고 싶어요", next: "process_info" }
+      ]
+    },
+    feeling_hurt: {
+      bot: "그 마음 충분히 이해해요. 학교에서 누군가 때문에 힘든 건 정말 괴로운 일이에요. 😔\n\n혼자 견디지 않아도 돼요. 조금 더 이야기해 줄 수 있나요?",
+      options: [
+        { text: "말이나 행동으로 놀림받았어요", next: "verbal" },
+        { text: "친구들이 저를 따돌려요", next: "isolation" },
+        { text: "잘 모르겠어요, 그냥 힘들어요", next: "vague" }
+      ]
+    },
+    verbal: {
+      bot: "놀림이나 욕설은 가벼운 일이 아니에요. 마음에 상처를 주는 건 폭력이 될 수 있어요.\n\n다만 한 가지 말씀드릴게요. 친구들 사이에는 가벼운 농담도 있고 진짜 괴롭힘도 있어요. 두 가지 모두 지금 바로 결정할 필요는 없어요.\n\n중요한 건 '내가 지금 힘들다'는 마음이에요. 어떻게 하고 싶나요?",
+      options: [
+        { text: "선생님께 알리고 싶어요", next: "tell_teacher" },
+        { text: "조금 더 지켜볼래요", next: "wait_n_see" },
+        { text: "어떻게 해야 할지 모르겠어요", next: "guidance" }
+      ]
+    },
+    isolation: {
+      bot: "친구들 사이에서 외로워지는 건 정말 힘든 일이에요. 따돌림은 보이지 않아도 마음에 깊은 상처를 남겨요.\n\n학교에는 따돌림으로 힘든 학생을 도와줄 사람들이 있어요.",
+      options: [
+        { text: "선생님께 알리고 싶어요", next: "tell_teacher" },
+        { text: "위(Wee)클래스 상담받고 싶어요", next: "wee_class" },
+        { text: "더 이야기하고 싶어요", next: "more_talk" }
+      ]
+    },
+    cyber_issue: {
+      bot: "온라인에서 일어나는 괴롭힘도 학교폭력이에요. 단톡방, SNS, 게임 안에서도 마찬가지예요.\n\n중요한 게 있어요. **증거를 화면 캡처해 두세요.** 시간이 지나면 사라질 수 있어요. 캡처할 때 날짜와 상대방 ID가 보이도록 해주세요.",
+      options: [
+        { text: "캡처는 했어요. 다음은요?", next: "tell_teacher" },
+        { text: "AI로 합성된 사진 피해예요", next: "deepfake_issue" },
+        { text: "혼자 처리할 수 있을까요?", next: "self_handle_no" }
+      ]
+    },
+    deepfake_issue: {
+      bot: "이건 매우 심각한 사안이에요. AI로 합성된 사진이나 영상은 2025년부터 사이버폭력으로 명확히 분류되어 있고, 형사처벌 대상이 될 수 있어요.\n\n지금 가장 중요한 것:",
+      info: "1️⃣ **즉시 학교 담당교사**에게 알리기\n2️⃣ **경찰 신고 (112)** - 학교가 도와줄 수 있어요\n3️⃣ **증거 보존** - 화면 캡처 (절대 삭제 X)\n4️⃣ 보호자에게 알리기",
+      urgent: "이 사안은 혼자 견디지 마세요. **24시간 내 신고**가 중요해요.",
+      options: [
+        { text: "선생님께 바로 알릴게요", next: "tell_teacher_urgent" },
+        { text: "더 자세히 알고 싶어요", next: "deepfake_more" }
+      ]
+    },
+    physical_issue: {
+      bot: "몸에 손을 대는 건 분명한 학교폭력이에요. 한 번이든 여러 번이든 신고할 수 있어요.\n\n지금 다친 곳이 있나요? 안전한 곳에 있나요?",
+      options: [
+        { text: "다쳤어요. 보건실 가야 해요", next: "physical_injury" },
+        { text: "지금은 괜찮은데 무서워요", next: "physical_fear" },
+        { text: "신고 절차를 알고 싶어요", next: "process_info" }
+      ]
+    },
+    physical_injury: {
+      urgent: "🏥 **먼저 보건실로 가세요.** 다친 정도를 기록해야 해요.",
+      bot: "보건 선생님께 다친 부위를 보여드리고, 가능하면 사진을 찍어 두세요. 병원에 가야 할 정도라면 보호자에게 즉시 연락이 갈 거예요.\n\n진단서가 필요한 경우, 그 진단서가 사안 처리에 매우 중요해요.",
+      options: [
+        { text: "다음 단계 알고 싶어요", next: "tell_teacher_urgent" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    physical_fear: {
+      bot: "무섭다는 마음, 자연스러운 거예요. 학교는 학생을 보호할 의무가 있어요.\n\n**가해 학생과 분리**되도록 학교에 요청할 수 있어요. 7일까지 분리할 수 있고, 그 기간 동안 학교가 학습을 보장해요.",
+      options: [
+        { text: "선생님께 알리고 싶어요", next: "tell_teacher_urgent" },
+        { text: "분리는 어떻게 신청해요?", next: "separation_info" }
+      ]
+    },
+    process_info: {
+      bot: "학교폭력 절차는 이렇게 진행돼요:",
+      info: "1️⃣ **신고 접수** (담임/책임교사/117)\n2️⃣ **사안 인지** → 보호자에게 통보\n3️⃣ **48시간 내** 교육지원청 보고\n4️⃣ **사안 조사** (학생/보호자 진술)\n5️⃣ **전담기구 심의** (자체해결 부의 여부)\n6️⃣ 두 갈래 중 하나로:\n   • **학교장 자체해결** (경미한 사안)\n   • **심의위원회 회부** (교육지원청)",
+      options: [
+        { text: "자체해결이 뭐예요?", next: "self_resolve_info" },
+        { text: "심의위원회가 뭐예요?", next: "committee_info" },
+        { text: "신고하면 학생부에 남나요?", next: "record_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    self_resolve_info: {
+      bot: "**학교장 자체해결**은 경미한 사안일 때 학교 안에서 마무리하는 거예요.\n\n4가지 조건이 모두 맞아야 해요:",
+      info: "1. 진단서가 2주 이상이 아닐 것\n2. 재산 피해가 없거나 복구되었을 것\n3. 지속적이지 않을 것 (반복 X)\n4. 보복 행위가 아닐 것\n\n그리고 **피해학생과 보호자가 동의**해야 해요. 동의는 강요받지 않아요.",
+      options: [
+        { text: "심의위원회가 뭐예요?", next: "committee_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    committee_info: {
+      bot: "**학교폭력대책심의위원회**는 교육지원청에서 열리는 회의예요.\n\n많은 사람들이 이걸 '법정' 같은 곳으로 오해하지만, 그렇지 않아요. **양측의 이야기를 듣고 적절한 조치를 결정**하는 곳이에요.",
+      info: "• 교육지원청에서 진행\n• 외부 위원들이 심의\n• 피해/가해 학생 모두 의견 진술 가능\n• 보호자도 동행 가능\n• 결과는 서면으로 통보",
+      options: [
+        { text: "자체해결이 뭐예요?", next: "self_resolve_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    record_info: {
+      bot: "학생부 기재 여부는 **조치 호수**에 따라 달라요.\n\n조치 1~3호: 1회에 한해 학생부 기재 유보 가능\n조치 4호 이상: 학생부에 기재됨 (졸업 후 일정 기간 후 삭제 심의 가능)\n\n다만 이건 결과에 따른 거예요. 신고만으로는 학생부에 남지 않아요.",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    tell_teacher: {
+      bot: "용기 내줘서 고마워요. 담임선생님이나 학교폭력 책임교사에게 알리는 게 맞아요.\n\n**말하기 어려우면 이렇게 시작해 보세요:**",
+      info: "💬 \"선생님, 잠깐 따로 이야기할 수 있을까요?\"\n💬 \"누구한테도 말 안 하고 들어주실래요?\"\n💬 \"학교폭력 신고하고 싶어요\"\n\n선생님은 비밀을 지켜주실 거예요. 다만 신고 의무가 있으니 절차는 진행돼요.",
+      options: [
+        { text: "절차를 다시 보고 싶어요", next: "process_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    tell_teacher_urgent: {
+      urgent: "⚡ 이 사안은 **빠른 신고**가 중요해요.",
+      bot: "지금 바로 다음 중 한 곳에 알려주세요:",
+      info: "📞 **학교 담임 선생님**\n📞 **학교폭력 책임교사**\n📞 **117 (학교폭력 신고센터, 24시간)**\n📞 **112 (경찰, 형사 사안인 경우)**\n\n증거(캡처, 사진)를 가져가세요.",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    separation_info: {
+      bot: "**가해자-피해학생 분리**는 학교가 보장하는 권리예요.",
+      info: "• 신청: 담임/책임교사에게 \"분리해주세요\" 요청\n• 기간: 최대 7일 (필요시 연장)\n• 학습: 분리 기간에도 학교가 학습 자료 제공\n• 의사 확인: 본인이 원하지 않으면 미시행 가능\n\n분리 기간 동안 가해학생은 접근, 협박, 보복 행위가 금지돼요.",
+      options: [
+        { text: "선생님께 알리고 싶어요", next: "tell_teacher" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    wee_class: {
+      bot: "위(Wee)클래스는 학교 안 상담실이에요. 전문상담교사가 비밀을 지켜주세요.\n\n친구 관계, 따돌림, 가족 문제 등 무엇이든 이야기할 수 있어요.",
+      options: [
+        { text: "어떻게 신청해요?", next: "wee_apply" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    wee_apply: {
+      bot: "위클래스 신청은 간단해요:",
+      info: "1. 학교 위(Wee)클래스 직접 방문\n2. 또는 담임선생님께 \"위클래스 가고 싶어요\" 말하기\n3. 또는 위(Wee)클래스 게시판/공지의 신청서 작성\n\n부모님께 알리지 않아도 상담받을 수 있어요.",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    self_handle_no: {
+      bot: "혼자 해결하려는 마음, 이해해요. 하지만 학교폭력은 혼자 견디면 더 커지는 경우가 많아요.\n\n**학교는 비밀을 지키면서 도와줄 수 있어요.** 일단 한 번 담임이나 위클래스에 이야기해 보는 건 어떨까요?",
+      options: [
+        { text: "선생님께 알리는 게 맞을 것 같아요", next: "tell_teacher" },
+        { text: "위클래스가 뭐예요?", next: "wee_class" },
+        { text: "조금 더 생각해볼게요", next: "wait_n_see" }
+      ]
+    },
+    wait_n_see: {
+      bot: "그래요. 결정은 본인의 것이에요. 다만 한 가지만 부탁드려요.\n\n**증거가 될 만한 건 캡처해 두세요.** 나중에 신고하기로 마음이 바뀌었을 때 큰 도움이 돼요.\n\n그리고 언제든 다시 와도 돼요. 여기는 항상 열려 있어요. 🤝",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    vague: {
+      bot: "구체적으로 말하기 어려운 것도 자연스러워요. 마음이 정리되지 않은 채로 누군가에게 말하는 건 용기가 필요한 일이에요.\n\n혹시 다음 중 어떤 마음에 가까운가요?",
+      options: [
+        { text: "학교 가기 싫어요", next: "school_avoid" },
+        { text: "친구가 없어요", next: "isolation" },
+        { text: "그냥 막막해요", next: "guidance" }
+      ]
+    },
+    school_avoid: {
+      bot: "학교에 가는 게 무거운 일이라는 건, 학교 안에서 무언가가 마음을 누르고 있다는 뜻일 수 있어요.\n\n원인이 친구든 선생님이든 공부든, 그 무엇이든 이야기할 곳이 있어요.",
+      options: [
+        { text: "위(Wee)클래스 상담받고 싶어요", next: "wee_class" },
+        { text: "선생님께 이야기하고 싶어요", next: "tell_teacher" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    guidance: {
+      bot: "막막한 마음, 누구나 한 번쯤 겪어요. 막막할 때는 작은 한 걸음부터 시작하면 돼요.",
+      info: "🚶 **첫 걸음 옵션**\n• 위(Wee)클래스 한 번 방문하기\n• 담임 선생님께 \"잠깐 이야기 가능해요?\" 묻기\n• 117 (학교폭력 신고센터, 익명 가능)\n• 1388 (청소년 상담 전화, 24시간)",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    more_talk: {
+      bot: "이야기를 들어드릴 수 있어요. 챗봇에 글로 적는 것만으로도 마음이 조금은 가벼워질 수 있어요.\n\n다만 진짜 도움은 사람이 줄 수 있어요. 이 챗봇은 \"여기에 한 발자국 디뎌볼까?\" 하는 마음을 도와주는 곳이에요.",
+      options: [
+        { text: "선생님께 알리고 싶어요", next: "tell_teacher" },
+        { text: "위(Wee)클래스 상담받고 싶어요", next: "wee_class" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    deepfake_more: {
+      bot: "딥페이크 사안에 대해 알아두실 점:",
+      info: "📋 **법적 보호**\n• 2025년 학교폭력예방법 개정으로 명시 포함\n• 형사처벌 대상 (성폭력처벌법 적용 가능)\n• 피해자 보호 우선 원칙\n\n📋 **학교의 의무**\n• 즉시 분리 조치\n• 위(Wee)클래스 또는 외부 전문기관 연계\n• 디지털 성범죄 피해자 지원센터 안내",
+      urgent: "혼자 처리하지 마세요. 가족, 학교, 경찰이 함께 도와요.",
+      options: [
+        { text: "선생님께 바로 알릴게요", next: "tell_teacher_urgent" },
+        { text: "처음으로", next: "start" }
+      ]
+    }
+  },
+
+  parent: {
+    start: {
+      bot: "학부모님, 안녕하세요. 자녀 일로 마음이 무거우실 텐데, 침착하게 절차를 안내해 드릴게요.\n\n어떤 상황이신가요?",
+      options: [
+        { text: "💬 자유롭게 질문하기", next: "__llm__", llm: true },
+        { text: "자녀가 피해를 입었습니다", next: "victim_parent" },
+        { text: "자녀가 가해자로 지목되었습니다", next: "perpetrator_parent" },
+        { text: "학교에서 사안 조사한다고 합니다", next: "investigation_info" },
+        { text: "학교폭력대책심의위원회가 무엇인지", next: "committee_info" },
+        { text: "학생부 기재가 걱정됩니다", next: "record_info" },
+        { text: "전체 절차만 알고 싶습니다", next: "process_info" }
+      ]
+    },
+    victim_parent: {
+      bot: "자녀가 다친 마음 얼마나 무거우실지 짐작이 갑니다. 부모로서 화나고 답답한 것은 자연스러운 감정이에요.\n\n다만 지금 가장 중요한 건 **차분하게 절차를 밟는 것**입니다. 학교는 부모님 편이에요.",
+      info: "✅ **지금 해야 할 것**\n1. 자녀의 신체적·정신적 상태 확인 (필요시 병원)\n2. 진단서가 가능하다면 발급 (2주 이상이면 사안 분류에 영향)\n3. 학교 책임교사에게 사안 신고\n4. 증거(메시지 캡처, 멍 사진 등) 보존",
+      options: [
+        { text: "분리 조치 받을 수 있나요?", next: "separation_parent" },
+        { text: "학교가 제대로 처리할까요?", next: "school_trust" },
+        { text: "절차 전체를 알고 싶어요", next: "process_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    perpetrator_parent: {
+      bot: "당황스러우실 겁니다. 다만 한 가지 먼저 말씀드릴게요.\n\n**\"가해 관련 학생\"이라는 표현은 \"확정된 가해자\"가 아닙니다.** 신고 단계에서 사용하는 절차상 용어이고, 사안 조사를 거쳐야 학교폭력 여부가 결정됩니다.",
+      info: "✅ **지금 해야 할 것**\n1. 자녀와 차분히 대화 (꾸짖기보다 듣기)\n2. 학교 책임교사 연락 응대 (회피 금지)\n3. 보호자 확인서 솔직하게 작성\n4. 자녀의 진술과 일관성 유지\n\n💡 **하지 말아야 할 것**\n• 피해학생 또는 보호자에게 직접 연락 (보복 행위로 간주될 수 있음)\n• 자녀에게 거짓말 강요\n• 학교 절차 거부",
+      options: [
+        { text: "학생부 기재가 걱정됩니다", next: "record_info" },
+        { text: "자체해결로 끝날 수 있나요?", next: "self_resolve_perpetrator" },
+        { text: "심의위원회가 두렵습니다", next: "committee_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    investigation_info: {
+      bot: "사안 조사는 **사실관계를 객관적으로 파악**하는 단계예요. 처벌이 아닙니다.\n\n2024년부터 도입된 **학교폭력 전담조사관 제도**에 따라, 학교가 직접 조사하거나 외부 전담조사관이 조사해요.",
+      info: "📋 **조사 과정**\n• 학생 작성 확인서 (자녀가 직접 작성)\n• 보호자 확인서 (부모가 작성)\n• 목격 학생 면담\n• 객관적 자료 수집 (CCTV, 메시지 등)\n\n📋 **조사 기간**\n• 일반적으로 14일 이내\n• 보완 조사 시 추가 기간",
+      options: [
+        { text: "보호자 확인서는 어떻게 작성?", next: "parent_form" },
+        { text: "조사 결과 어떻게 알게 되나요?", next: "result_notification" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    parent_form: {
+      bot: "보호자 확인서는 **자녀에 대한 정보를 학교에 제공**하는 양식이에요.",
+      info: "✍️ **작성 시 주의**\n• 사실 그대로 작성 (과장/축소 X)\n• 감정적 표현보다 객관적 사실\n• 자녀의 평소 교우관계 솔직하게\n• 자녀의 진술과 모순되지 않게\n\n💡 **이 확인서는 처벌 자료가 아니라 사안 이해를 위한 자료**입니다. 부담 갖지 마시고 알고 있는 사실대로 적으세요.",
+      options: [
+        { text: "절차로 돌아가기", next: "process_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    committee_info: {
+      bot: "**학교폭력대책심의위원회**에 대한 가장 큰 오해부터 풀어드릴게요.\n\n❌ **법정이 아닙니다**\n❌ **유죄/무죄를 가리는 곳이 아닙니다**\n❌ **변호사 없이는 안 되는 곳이 아닙니다**\n\n✅ **양측 의견을 듣고 적절한 교육적 조치를 결정하는 곳**입니다.",
+      info: "📋 **심의위원회 진행 과정**\n1. 교육지원청에서 진행 (학교 X)\n2. 외부 위원들이 심의\n3. 피해/가해 학생 의견 진술 (보호자 동행 가능)\n4. 양측 합의 권유 가능\n5. 조치 결정 (1~9호 중)\n6. 서면 통보\n\n💡 변호사 동행은 가능하지만 의무는 아니에요.",
+      options: [
+        { text: "조치 호수가 뭔가요?", next: "measures_info" },
+        { text: "결과에 불복할 수 있나요?", next: "appeal_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    measures_info: {
+      bot: "심의위원회 결정 가능한 **9가지 조치**입니다.",
+      info: "🟢 **경미 (학생부 기재 유보 가능, 1회 한정)**\n1호. 서면사과\n2호. 접촉·협박·보복금지\n3호. 학교 봉사\n\n🟡 **중간**\n4호. 사회봉사\n5호. 특별교육 또는 심리치료\n6호. 출석정지\n\n🔴 **중대**\n7호. 학급교체\n8호. 전학\n9호. 퇴학 (의무교육 단계 학생 제외)\n\n조치는 **사안의 심각성·지속성·고의성·반성정도** 등을 종합 판단해 결정돼요.",
+      options: [
+        { text: "학생부 기재 자세히", next: "record_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    record_info: {
+      bot: "**학생부 기재**는 학부모님이 가장 걱정하시는 부분이에요. 사실대로 안내드릴게요.",
+      info: "📋 **기재 원칙**\n• 조치 1~3호: 1회에 한해 학생부 기재 유보 가능 (조건부)\n• 조치 4호 이상: 학생부 기재\n\n📋 **유보 조건 (1~3호)**\n• 가해학생이 조치를 이행했을 것\n• 이행 기간 내에 추가 학교폭력이 없을 것\n• 동일 학교급에 재학 중일 것\n\n📋 **삭제 시기**\n• 졸업과 동시 또는 졸업 후 일정 기간 후 삭제 심의\n• 심의 통과 시 삭제\n\n💡 **자체해결**의 경우 학생부에 기재되지 않아요.",
+      options: [
+        { text: "자체해결이 뭐예요?", next: "self_resolve_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    self_resolve_info: {
+      bot: "**학교장 자체해결**은 경미한 사안일 때 학교 안에서 마무리하는 절차예요. 심의위원회에 가지 않습니다.",
+      info: "📋 **4가지 객관적 요건 (모두 충족)**\n1. 진단서 2주 이상 미발급\n2. 재산 피해 없거나 즉시 복구\n3. 학교폭력이 지속적이지 않음\n4. 보복 행위가 아님\n\n📋 **추가 조건**\n• 피해학생과 보호자의 동의\n• 동의는 강요받지 않음 (자발적)\n• 동의서 작성 시 추후 심의위 요구 불가",
+      urgent: "💡 자체해결 동의는 신중히 결정하세요. 한 번 동의하면 같은 사안으로 심의위 요구가 어려워요.",
+      options: [
+        { text: "심의위원회가 뭐예요?", next: "committee_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    self_resolve_perpetrator: {
+      bot: "자녀가 가해 관련 학생이라면 자체해결을 희망하실 텐데, 솔직히 말씀드리면:",
+      info: "✅ **자체해결의 좋은 점**\n• 학생부 기재되지 않음\n• 빠른 절차 종결\n• 양측 화해 가능\n\n⚠️ **현실**\n• 4가지 요건 모두 충족 + 피해측 동의 필요\n• 학교가 결정 (가해측이 요구할 수 없음)\n• 진정성 있는 사과와 반성이 핵심\n\n💡 **가해측이 할 수 있는 일**\n• 솔직한 인정과 반성\n• 피해학생과 보호자에 대한 진심 어린 사과\n• 관계회복 프로그램 참여 의사 표명",
+      options: [
+        { text: "사과는 어떻게 해야 하나요?", next: "apology_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    apology_info: {
+      bot: "사과의 방법도 신중해야 합니다.",
+      info: "✅ **올바른 사과**\n• 학교를 통해 공식적으로\n• 책임교사 배석 하에\n• 자녀 본인이 직접 (보호자가 대신 X)\n• 구체적 행동에 대한 인정\n• 재발 방지 약속\n\n❌ **하면 안 되는 사과**\n• 피해학생/보호자에게 개별 연락\n• \"미안한데 너도 잘못한 게…\" (조건부)\n• 보호자가 대신 사과\n• 합의금 직접 제시 (협박으로 오해 가능)",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    separation_parent: {
+      bot: "**가해자-피해학생 분리**는 피해학생의 권리예요. 학교가 보장합니다.",
+      info: "📋 **분리 조치**\n• 신청: 학교에 \"분리해주세요\" 요청\n• 기간: 최대 7일 (필요시 연장)\n• 학습: 분리 기간에도 학습 보장 (별도 공간/원격 등)\n• 의사 확인: 피해학생이 원하지 않으면 미시행 가능\n\n📋 **함께 시행되는 조치 (제2호)**\n• 가해학생의 접촉·협박·보복행위 금지",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    school_trust: {
+      bot: "학교가 객관적으로 처리할지 의구심이 드는 것은 자연스럽습니다. 다만 알아두실 점:",
+      info: "📋 **학교의 의무**\n• 사안 인지 후 즉시 신고 의무\n• 48시간 내 교육지원청 보고\n• 객관적 사안 조사\n• 절차 진행 단계마다 보호자 통지\n\n📋 **학교가 못하는 것**\n• 사실 은폐 (감사 대상)\n• 합의 강요\n• 신고 거부\n\n📋 **부모님이 할 수 있는 것**\n• 모든 단계 문서로 받기\n• 학교 결정에 이의 제기\n• 교육지원청에 직접 민원\n• 117 신고센터 활용",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    appeal_info: {
+      bot: "심의위원회 결과에 **불복할 수 있어요**. 두 가지 길이 있습니다.",
+      info: "📋 **행정심판**\n• 시·도교육청 행정심판위원회\n• 결과 통보 후 90일 이내\n• 별도 비용 없음\n\n📋 **행정소송**\n• 행정법원\n• 결과 통보 후 90일 이내\n• 변호사 선임 가능\n\n💡 행정심판과 소송은 동시에 진행 가능해요.",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    result_notification: {
+      bot: "조사 결과는 **서면으로 보호자에게 통지**됩니다.",
+      info: "📋 **통지 시점**\n• 사안 조사 완료 후\n• 전담기구 심의 결과\n• 자체해결 또는 심의위 회부 결정\n• 심의위 결과 (회부 시)\n\n📋 **통지 내용**\n• 사안 처리 단계별 결과\n• 부모님 대응 가능한 절차\n• 이의 제기 방법",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    process_info: {
+      bot: "학교폭력 사안 처리 **전체 절차**입니다.",
+      info: "1️⃣ **인지·신고** (담임/책임교사/117)\n2️⃣ **보호자 통보** (즉시)\n3️⃣ **분리 조치** (최대 7일)\n4️⃣ **48시간 내** 교육지원청 보고\n5️⃣ **사안 조사** (14일 이내)\n   • 학생/보호자 확인서\n   • 목격자 진술\n6️⃣ **전담기구 심의** (자체해결 부의 여부)\n7️⃣ **분기**\n   🟢 학교장 자체해결 (경미)\n   🟠 심의위원회 회부 (교육지원청)\n8️⃣ **조치 결정 및 이행**\n9️⃣ **사후 관찰**",
+      options: [
+        { text: "심의위원회 자세히", next: "committee_info" },
+        { text: "자체해결 자세히", next: "self_resolve_info" },
+        { text: "처음으로", next: "start" }
+      ]
+    }
+  },
+
+  teacher: {
+    start: {
+      bot: "선생님 안녕하세요. 학교폭력 책임교사를 위한 절차 가이드입니다.\n\n어떤 단계에 계신가요?",
+      options: [
+        { text: "💬 자유롭게 질문하기", next: "__llm__", llm: true },
+        { text: "사안을 방금 인지했습니다", next: "just_recognized" },
+        { text: "사안 조사 중입니다", next: "investigating" },
+        { text: "전담기구 심의 준비 중", next: "committee_prep" },
+        { text: "자체해결 vs 심의위 결정", next: "decision_making" },
+        { text: "법정 기한 확인", next: "deadline_check" },
+        { text: "흔한 함정 12가지", next: "pitfalls" }
+      ]
+    },
+    just_recognized: {
+      bot: "사안 인지 직후 **24~48시간**이 가장 중요합니다.",
+      info: "⏰ **즉시 (당일)**\n• 학교장 보고\n• 보호자 통보 (피해/가해 모두)\n• 분리 의사 확인 (피해학생)\n• 신고접수대장 작성\n\n⏰ **24시간 내**\n• 분리 조치 시행 (희망 시)\n• 긴급조치 검토 (필요 시)\n\n⏰ **48시간 내**\n• 교육지원청 사안접수 보고 ★ **법정 기한**\n• 사안접수 보고서 + 공문 발송",
+      options: [
+        { text: "분리 조치 자세히", next: "separation_teacher" },
+        { text: "보호자 통보 멘트", next: "parent_call" },
+        { text: "흔한 함정 보기", next: "pitfalls" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    investigating: {
+      bot: "사안 조사 단계의 **체크리스트**입니다.",
+      info: "✅ **학생 작성 확인서**\n• 학생 혼자 작성 (도와주기 금지)\n• 별도 공간에서 (다른 학생 노출 X)\n• 육하원칙 + 왜·어떻게\n• 한 번이 아닌 추가 조사 가능\n\n✅ **보호자 확인서**\n• 미리 양식 채워주지 말기\n• 보호자 자유 작성\n• \"처벌 자료가 아님\" 안내\n\n✅ **객관적 자료**\n• CCTV (학교 보존 기간 확인)\n• SNS/메신저 (피해학생 캡처)\n• 진단서 (2주 기준점 중요)\n• 목격 학생 진술",
+      options: [
+        { text: "전담조사관 vs 자체조사 선택", next: "investigator_choice" },
+        { text: "사이버폭력 증거 보존", next: "cyber_evidence" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    investigator_choice: {
+      bot: "2024년 도입된 **전담조사관 제도**의 활용 기준입니다.",
+      info: "🟢 **자체조사 적합**\n• 단순 언어폭력 1회성\n• 양측 사실관계 일치\n• 경미한 사안 (자체해결 후보)\n• 신속 처리 필요\n\n🟠 **전담조사관 적합**\n• 신체폭력 + 진단서 발급\n• 다수 가해 / 다수 피해\n• 사안의 객관성 논란 우려\n• 성폭력·딥페이크\n• 학부모가 학교 조사에 의문 제기",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    cyber_evidence: {
+      bot: "**사이버폭력 증거 보존** - 시간이 생명입니다.",
+      urgent: "DM, 단톡방, SNS는 24시간 내 삭제될 수 있어요. **즉시 캡처 안내**가 책임교사 의무입니다.",
+      info: "📸 **캡처 방법**\n• 시간/날짜 표시되도록\n• 상대방 ID 보이도록\n• 대화 맥락 포함 (앞뒤 메시지)\n• 단톡방은 참여자 목록 캡처\n\n📸 **딥페이크 사안**\n• 합성 영상/사진 캡처 (절대 삭제 X)\n• URL 기록 (텔레그램, SNS 게시 위치)\n• 즉시 112/117 신고\n• 디지털 성범죄 피해자 지원센터 연계",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    committee_prep: {
+      bot: "**전담기구 심의** 준비 체크리스트입니다.",
+      info: "📋 **심의 준비물**\n• 양식15 사안조사 보고서\n• 학생 작성 확인서 (피해/가해)\n• 보호자 확인서\n• 객관적 자료 (CCTV, 캡처 등)\n• 양식35 심의결과 보고서 양식\n\n📋 **심의 안건**\n• 학교장 자체해결 부의 여부\n• 4가지 객관적 요건 충족 여부\n• 피해학생 측 동의 여부 확인\n\n📋 **참석 위원**\n• 교감 (위원장)\n• 전문상담교사\n• 보건교사\n• 책임교사\n• 학부모위원 (1/3 이상)",
+      options: [
+        { text: "자체해결 4요건 자세히", next: "four_requirements" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    four_requirements: {
+      bot: "**자체해결 4요건**의 실무 해석입니다.",
+      info: "1️⃣ **진단서 2주 미발급**\n• 진단서 발급 ≠ 진단 받음\n• 향후 발급 가능성 있으면 신중\n\n2️⃣ **재산 피해 없음/복구**\n• 가해측 복구 약속 시 충족\n• 단, 약속 미이행 시 심의위 재요청 가능\n\n3️⃣ **지속적이지 않음** ★ 가장 까다로움\n• \"오늘 한 번\"이 아닌 \"평소 관계\" 확인\n• 따돌림 등 잠복형 폭력 주의\n• 피해학생에게 \"이전에도?\" 반드시 질문\n\n4️⃣ **보복 행위 아님**\n• 신고·진술·자료제공에 대한 반격\n• 정보통신망 이용 행위 포함",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    decision_making: {
+      bot: "**자체해결 vs 심의위 결정**의 노하우입니다.",
+      info: "🟢 **자체해결 권장**\n• 4요건 모두 충족\n• 피해측 자발적 동의\n• 양측 화해 진정성\n• 가해측 진심 반성\n\n🟠 **심의위 회부 권장**\n• 4요건 1개라도 미충족\n• 피해측 부동의\n• 가해측 진정한 반성 부재\n• 동일 가해학생 반복 사안\n• 사안의 사회적 파급 큼\n\n⚠️ **신중 판단 케이스**\n• 진단서 발급 임박\n• 학생부 회피 목적의 빠른 사과\n• 피해측이 압박감으로 동의 표명",
+      options: [
+        { text: "결정의 함정 자세히", next: "decision_pitfalls" },
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    decision_pitfalls: {
+      bot: "결정 단계의 **흔한 실수**입니다.",
+      info: "❌ **자체해결 종용 금지**\n\"학생부에 안 남으니까…\"라고 가해측에 직간접 안내 X\n→ 강요로 비칠 수 있음\n→ 피해측 동의 철회 명분 됨\n\n❌ **합의 주선 금지**\n학교는 합의를 \"안내\"만 함, \"중재\"는 화해중재 절차로\n→ 강요 인상 시 절차상 하자\n\n❌ **\"별것 아니다\" 표현 금지**\n사안의 심각성을 가해측이 인지 못 함\n→ 추후 \"몰랐다\"는 항의 발생\n\n✅ **권장 응대**\n\"4가지 요건과 피해측 의사를 종합 판단합니다.\n결정은 전담기구 심의를 거쳐 학교장이 합니다.\"",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    deadline_check: {
+      bot: "학교폭력 처리의 **법정 기한** 정리입니다.",
+      info: "⏰ **즉시** — 학교장 보고, 보호자 통보\n⏰ **24시간** — 분리 조치 시행\n⏰ **48시간** — 교육지원청 보고 ★\n⏰ **14일** — 사안 조사 (원칙)\n⏰ **전담기구 심의** — 조사 완료 후 지체 없이\n⏰ **심의위** — 회부 후 30일 이내 개최\n\n💡 48시간 보고 미준수 시 감사 지적 사항입니다.",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    pitfalls: {
+      bot: "**4년 책임교사 경험의 함정 12가지**입니다.",
+      info: "1. \"장난이었어요\"를 그대로 받아들이기\n2. 피해학생-가해학생 마주 앉히기\n3. \"학교에서 알아서\"를 곧이곧대로 듣기\n4. 가해학생의 \"피해학생도 잘못\" 무시하기\n5. 신고접수일 ↔ 인지일 헷갈리기\n6. \"분리 안 해도 될 것 같아요\" 받아들이기\n7. 사이버폭력 증거 보존 안 시키기\n8. 성폭력 사안을 학폭으로만 처리\n9. 가해학생 보호자에게 \"부드럽게\" 전달\n10. 자체해결 4요건 \"지속성\" 좁게 해석\n11. 학생부 부담으로 자체해결 종용\n12. 타교 가해학생 사안 \"우리 일 아님\" 처리\n\n📖 **각 항목 상세는 사용설명서 III장 참조**",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    separation_teacher: {
+      bot: "**분리 조치** 실무 가이드입니다.",
+      info: "📋 **신청 절차**\n1. 피해학생 의사 확인 (양식02)\n2. 분리 계획 내부결재 (양식01)\n3. 시행 (인지 후 24시간 내)\n\n📋 **분리 기간 운영**\n• 최대 7일 (주말·공휴일 포함)\n• 별도 공간 또는 원격 학습\n• 출석 인정 결석 처리\n\n📋 **미시행 시**\n• 피해학생 명시적 반대 의사\n• 양식02 \"분리 의사 확인서\" 필수 받기\n• \"알아서 해주세요\"는 명시적 의사 X\n\n📋 **함께 시행되는 제2호**\n• 가해학생의 접촉·협박·보복금지",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    },
+    parent_call: {
+      bot: "**보호자 첫 통화** (인지 후 24시간 이내) 멘트 가이드입니다.",
+      info: "✅ **피해학생 보호자**\n\"안녕하세요, ○○중학교 책임교사 ○○○입니다.\n자녀에 대한 사안이 접수되어 안내드립니다.\n현재 학교는 사안 조사를 시작하고 있으며,\n자녀의 안전과 학습권 보장을 우선으로 하고 있습니다.\n오늘 중 분리 조치 의사를 확인하고 싶습니다.\"\n\n✅ **가해 관련 학생 보호자**\n\"안녕하세요, ○○중학교 책임교사 ○○○입니다.\n자녀가 학교폭력 사안의 가해 관련 학생으로 신고가 접수되었습니다.\n이는 사안 조사 단계의 절차상 용어이고,\n학교폭력 여부는 조사를 거쳐 결정됩니다.\n학교는 객관적이고 절차에 따라 처리할 것이며,\n보호자 확인서 작성에 협조 부탁드립니다.\"\n\n💡 \"확정된 가해자\"라는 표현 절대 X",
+      options: [
+        { text: "처음으로", next: "start" }
+      ]
+    }
+  }
+};
+
+// ============================================================
+// 챗봇 상태
+// ============================================================
+let currentRole = 'student';
+let isLLMMode = false;
+let llmHistory = [];  // Groq 대화 기록
+let isWaiting = false; // API 응답 대기 중
+const chatArea = document.getElementById('chat');
+
+// ============================================================
+// 역할 선택
+// ============================================================
+function selectRole(role, btn) {
+  currentRole = role;
+  isLLMMode = false;
+  llmHistory = [];
+  updateModeUI();
+
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  chatArea.innerHTML = '';
+  document.getElementById('inputArea').classList.remove('active');
+  showNode('start');
+}
+
+// ============================================================
+// 모드 UI 업데이트
+// ============================================================
+function updateModeUI() {
+  const dot = document.getElementById('modeDot');
+  const label = document.getElementById('modeLabel');
+  const input = document.getElementById('inputArea');
+
+  if (isLLMMode) {
+    dot.className = 'mode-dot llm';
+    label.textContent = 'AI 대화 모드';
+    input.classList.add('active');
+  } else {
+    dot.className = 'mode-dot';
+    label.textContent = '절차 안내 모드';
+    input.classList.remove('active');
+  }
+}
+
+// ============================================================
+// 룰 기반 노드 표시
+// ============================================================
+function showNode(nodeKey) {
+  const node = scenarios[currentRole][nodeKey];
+  if (!node) return;
+
+  if (node.urgent) {
+    appendHTML(`<div class="urgent">${node.urgent}</div>`);
+  }
+  if (node.bot) {
+    appendHTML(`<div class="message"><div class="bot">${node.bot}</div></div>`);
+  }
+  if (node.info) {
+    appendHTML(`<div class="info-box">${node.info.replace(/\n/g, '<br>')}</div>`);
+  }
+  if (node.options && node.options.length > 0) {
+    const optionsHTML = node.options.map(opt => {
+      const cls = opt.llm ? 'option-btn llm-toggle' : 'option-btn';
+      return `<button class="${cls}" onclick='handleOption(${JSON.stringify(opt)})'>${opt.text}</button>`;
+    }).join('');
+    appendHTML(`<div class="options">${optionsHTML}</div>`);
+  }
+  scrollToBottom();
+}
+
+// ============================================================
+// 옵션 선택 핸들러
+// ============================================================
+function handleOption(opt) {
+  // 사용자 선택 표시
+  appendHTML(`<div class="message"><div class="user-msg">${opt.text}</div></div>`);
+
+  if (opt.next === '__llm__') {
+    // LLM 모드 진입
+    isLLMMode = true;
+    llmHistory = [];
+    updateModeUI();
+
+    const welcomeMsg = currentRole === 'student'
+      ? "이제 자유롭게 이야기할 수 있어요. 마음속에 있는 걸 편하게 적어 보세요.\n\n아래 입력창에 글을 써 주면 제가 들어드릴게요."
+      : currentRole === 'parent'
+      ? "자유롭게 질문해 주세요. 학교폭력 절차, 자녀 대응 방법 등 궁금한 점을 입력창에 적어 주시면 안내해 드리겠습니다."
+      : "자유롭게 질문해 주세요. 사안 처리 절차, 서류 작성, 기한 관리 등 실무 질문을 입력창에 적어 주시면 안내해 드리겠습니다.";
+
+    appendHTML(`<div class="message"><div class="bot">${welcomeMsg}</div></div>`);
+
+    // 절차 안내로 돌아가기 버튼
+    appendHTML(`<div class="options"><button class="option-btn back-btn" onclick="exitLLMMode()">← 절차 안내로 돌아가기</button></div>`);
+
+    scrollToBottom();
+    setTimeout(() => document.getElementById('userInput').focus(), 300);
+  } else {
+    showNode(opt.next);
+  }
+}
+
+// ============================================================
+// LLM 모드 종료
+// ============================================================
+function exitLLMMode() {
+  isLLMMode = false;
+  llmHistory = [];
+  updateModeUI();
+  chatArea.innerHTML = '';
+  showNode('start');
+}
+
+// ============================================================
+// 메시지 전송 (LLM 모드)
+// ============================================================
+async function sendMessage() {
+  if (isWaiting) return;
+
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  // 사용자 메시지 표시
+  appendHTML(`<div class="message"><div class="user-msg">${escapeHTML(text)}</div></div>`);
+  input.value = '';
+  input.style.height = 'auto';
+
+  // 타이핑 인디케이터
+  const typingId = 'typing-' + Date.now();
+  appendHTML(`<div class="typing" id="${typingId}"><span></span><span></span><span></span></div>`);
+  scrollToBottom();
+
+  isWaiting = true;
+  document.getElementById('sendBtn').disabled = true;
+
+  try {
+    const reply = await callGroqProxy(text);
+
+    // 타이핑 인디케이터 제거
+    const typingEl = document.getElementById(typingId);
+    if (typingEl) typingEl.remove();
+
+    // 봇 응답 표시
+    appendHTML(`<div class="message"><div class="bot">${escapeHTML(reply)}</div></div>`);
+
+    // 돌아가기 버튼
+    appendHTML(`<div class="options"><button class="option-btn back-btn" onclick="exitLLMMode()">← 절차 안내로 돌아가기</button></div>`);
+
+    // 대화 기록 저장
+    llmHistory.push({ role: 'user', content: text });
+    llmHistory.push({ role: 'assistant', content: reply });
+
+  } catch (err) {
+    const typingEl = document.getElementById(typingId);
+    if (typingEl) typingEl.remove();
+
+    appendHTML(`<div class="message"><div class="bot">⚠️ 연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요.\n\n긴급한 도움이 필요하면 117(학교폭력 신고센터)로 전화해 주세요.</div></div>`);
+    appendHTML(`<div class="options"><button class="option-btn back-btn" onclick="exitLLMMode()">← 절차 안내로 돌아가기</button></div>`);
+  }
+
+  isWaiting = false;
+  document.getElementById('sendBtn').disabled = false;
+  scrollToBottom();
+}
+
+// ============================================================
+// Groq GAS 프록시 호출
+// ============================================================
+async function callGroqProxy(message) {
+  if (GAS_PROXY_URL === '여기에_GAS_웹앱_URL_붙여넣기') {
+    // 데모 모드 — GAS 미연결 시 안내
+    return '⚙️ GAS 프록시가 아직 연결되지 않았어요.\n\nCode.gs를 Google Apps Script에 배포한 뒤, 이 파일 상단의 GAS_PROXY_URL을 배포 URL로 바꿔주세요.\n\n그때까지는 절차 안내 모드를 이용해 주세요.';
+  }
+
+  const res = await fetch(GAS_PROXY_URL, {
+    method: 'POST',
+    body: JSON.stringify({
+      message: message,
+      role: currentRole,
+      history: llmHistory.slice(-12) // 최근 6턴
+    })
+  });
+
+  if (!res.ok) throw new Error('GAS proxy error');
+
+  const data = await res.json();
+  if (data.error) throw new Error(data.reply);
+
+  return data.reply;
+}
+
+// ============================================================
+// 유틸리티
+// ============================================================
+function appendHTML(html) {
+  const div = document.createElement('div');
+  div.innerHTML = html;
+  while (div.firstChild) {
+    chatArea.appendChild(div.firstChild);
+  }
+}
+
+function escapeHTML(str) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/\n/g, '<br>');
+}
+
+function scrollToBottom() {
+  setTimeout(() => { chatArea.scrollTop = chatArea.scrollHeight; }, 60);
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+
+function handleEnter(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+// ============================================================
+// 초기화
+// ============================================================
+showNode('start');
+</script>
+</body>
+</html>
